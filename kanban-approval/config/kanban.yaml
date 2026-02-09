@@ -1,10 +1,16 @@
 kanban:
-  provider: "notion"  # Options: notion, trello, github, asana, linear
+  provider: "local-api"  # Options: local-api, notion, trello, github, asana, linear
   
-  # Notion configuration
+  # Local API Bridge configuration (secure, localhost only)
+  # See: https://github.com/Keval81/agent-templates/tree/main/kanban-approval
+  local-api:
+    base_url: "http://127.0.0.1:3456"
+    api_token: "${KANBAN_API_TOKEN}"  # Set via environment variable - see README
+    
+  # Notion configuration (alternative provider)
   notion:
-    database_id: ""  # Your Notion database ID
-    api_key: "${NOTION_API_KEY}"  # Set via environment variable
+    database_id: ""
+    api_key: "${NOTION_API_KEY}"
     
   # Column name mappings (must match your Kanban exactly)
   columns:
