@@ -1,0 +1,34 @@
+controller:
+  name: "agent-controller"
+  version: "1.0.0"
+  
+  # Resource limits
+  max_concurrent_agents: 10
+  default_timeout_seconds: 300
+  
+  # Paths
+  skills_path: "../"
+  logs_path: "../../logs"
+  sessions_path: "../../sessions"
+  
+monitoring:
+  enabled: true
+  metrics_interval_seconds: 60
+  log_level: "info"
+  
+limits:
+  # Token limits per agent
+  max_tokens_per_agent: 100000
+  
+  # Cost controls
+  max_cost_per_day_usd: 10.00
+  alert_threshold_percent: 80
+  
+alerts:
+  # Webhook for notifications
+  webhook_url: ""
+  
+  # Alert triggers
+  on_agent_error: true
+  on_cost_threshold: true
+  on_timeout: true

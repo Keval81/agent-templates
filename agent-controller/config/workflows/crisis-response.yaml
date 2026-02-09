@@ -1,0 +1,29 @@
+# Workflow: Crisis Response
+# Parallel agent deployment for urgent situations
+
+name: "Crisis Response"
+description: "Deploy multiple agents in parallel to handle urgent issues"
+
+parallel: true
+
+agents:
+  - role: communications
+    template: agent-doppelganger
+    task: "Draft stakeholder communications about: {input.incident}"
+    priority: high
+    
+  - role: analysis
+    template: agent-council
+    task: "Assess impact and generate response options for: {input.incident}"
+    config:
+      max_agents: 3
+    priority: high
+    
+  - role: documentation
+    template: agent-orchestrator
+    task: "Create incident timeline and documentation for: {input.incident}"
+    priority: normal
+
+output:
+  format: "directory"
+  destination: "crisis-response-{timestamp}/"

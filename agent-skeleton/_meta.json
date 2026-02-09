@@ -1,0 +1,14 @@
+{
+  "name": "agent-skeleton",
+  "version": "1.0.0",
+  "description": "Production-ready template for creating new OpenClaw agents",
+  "author": "Your Name",
+  "tags": ["template", "skeleton", "starter"],
+  "requirements": {
+    "bins": [],
+    "env": []
+  },
+  "entry": {
+    "skill": "SKILL.md"
+  }
+}

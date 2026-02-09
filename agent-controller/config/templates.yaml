@@ -1,0 +1,45 @@
+# Registered Agent Templates
+# Maps template names to their locations
+
+templates:
+  agent-skeleton:
+    path: "../agent-skeleton"
+    description: "Base template for creating new agents"
+    version: "1.0.0"
+    
+  agent-council:
+    path: "../agent-council"
+    description: "Multi-agent council for brainstorming and decisions"
+    version: "1.0.0"
+    default_vars:
+      max_agents: 5
+      discussion_rounds: 3
+      
+  agent-doppelganger:
+    path: "../agent-doppelganger"
+    description: "Policy-bounded communication delegate"
+    version: "1.0.0"
+    default_vars:
+      response_timeout: 60
+      
+  agent-memory-ultimatexq:
+    path: "../agent-memory-ultimatexq"
+    description: "Human-like memory system"
+    version: "1.0.0"
+    default_vars:
+      consolidation_hour: 2
+      
+  agent-orchestrator:
+    path: "../agent-orchestrator"
+    description: "Meta-agent for task decomposition"
+    version: "1.0.0"
+    default_vars:
+      max_sub_agents: 3
+      parallel: false
+      
+  soul-guardian:
+    path: "../soul-guardian"
+    description: "Drift detection and integrity protection"
+    version: "1.0.0"
+    default_vars:
+      scan_interval_minutes: 60

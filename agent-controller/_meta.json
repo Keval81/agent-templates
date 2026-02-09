@@ -1,0 +1,14 @@
+{
+  "name": "agent-controller",
+  "version": "1.0.0",
+  "description": "Master orchestration agent for deploying, monitoring, and managing agent fleets",
+  "author": "Keval81",
+  "tags": ["orchestration", "management", "controller", "fleet"],
+  "requirements": {
+    "bins": ["gh", "git"],
+    "env": ["GH_TOKEN"]
+  },
+  "entry": {
+    "skill": "SKILL.md"
+  }
+}

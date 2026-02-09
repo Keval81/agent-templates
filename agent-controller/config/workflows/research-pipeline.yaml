@@ -1,0 +1,27 @@
+# Workflow: Research Pipeline
+# Sequential agent chain for research tasks
+
+name: "Research Pipeline"
+description: "Gather, analyze, and document research on any topic"
+
+agents:
+  - role: researcher
+    template: agent-orchestrator
+    task: "Gather comprehensive information on {input.topic}"
+    timeout: 600
+    
+  - role: analyzer
+    template: agent-orchestrator
+    depends_on: [researcher]
+    task: "Analyze findings from {researcher.output} and identify key insights"
+    timeout: 300
+    
+  - role: writer
+    template: agent-orchestrator
+    depends_on: [analyzer]
+    task: "Create a well-structured report from {analyzer.output}"
+    timeout: 300
+
+output:
+  format: "markdown"
+  destination: "{input.topic}-report.md"
