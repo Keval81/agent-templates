@@ -1,0 +1,14 @@
+{
+  "name": "kanban-approval",
+  "version": "1.0.0",
+  "description": "Telegram-based Kanban approval workflow with inline buttons",
+  "author": "Keval81",
+  "tags": ["kanban", "approval", "workflow", "telegram"],
+  "requirements": {
+    "bins": [],
+    "env": ["KANBAN_API_KEY"]
+  },
+  "entry": {
+    "skill": "SKILL.md"
+  }
+}

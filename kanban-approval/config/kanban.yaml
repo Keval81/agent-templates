@@ -1,0 +1,77 @@
+kanban:
+  provider: "notion"  # Options: notion, trello, github, asana, linear
+  
+  # Notion configuration
+  notion:
+    database_id: ""  # Your Notion database ID
+    api_key: "${NOTION_API_KEY}"  # Set via environment variable
+    
+  # Column name mappings (must match your Kanban exactly)
+  columns:
+    backlog: "Backlog"
+    ready: "Ready"
+    doing: "Doing"
+    review: "In Review"
+    approved: "Approved"
+    changes: "Changes Requested"
+    rejected: "Rejected"
+    done: "Done"
+    
+  # Property names in your Kanban
+  properties:
+    title: "Name"
+    status: "Status"
+    project: "Project"
+    phase: "Phase"
+    assignee: "Assignee"
+    approver: "Approver"
+    approval_date: "Approval Date"
+    approval_notes: "Approval Notes"
+    submitter: "Submitted By"
+
+telegram:
+  # Your Telegram user ID (required for approval messages)
+  admin_user_id: 5484885047
+  
+  # Message formatting
+  message_template: |
+    📋 <b>REVIEW REQUIRED</b>
+    
+    <b>Card:</b> {title}
+    <b>Project:</b> {project}
+    <b>Phase:</b> {phase}
+    <b>Submitted by:</b> {submitter}
+    
+    <b>Description:</b>
+    {description}
+    
+    {attachments}
+
+approval:
+  # Require note for rejections
+  require_note_for_reject: true
+  
+  # Require note for changes requested
+  require_note_for_changes: false
+  
+  # Auto-move cards on approval decision
+  auto_move: true
+  
+  # Notify when approval is complete
+  notify_completion: true
+  
+  # Default approval message
+  approval_message: "✅ Approved by {approver} on {date}"
+  
+  # Default changes message  
+  changes_message: "📝 Changes requested by {approver}: {notes}"
+  
+  # Default reject message
+  reject_message: "❌ Rejected by {approver}: {notes}"
+
+logging:
+  # Audit log file
+  log_file: "../../logs/kanban-approvals.jsonl"
+  
+  # Log level: debug, info, warn, error
+  level: "info"

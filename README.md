@@ -29,6 +29,7 @@ git clone https://github.com/Keval81/agent-templates.git
 |------|-------------|----------|
 | **agent-controller** | Master orchestration for agent fleets | Deploy, monitor, manage multiple agents |
 | **agent-skeleton** | Production-ready template for new agents | Rapid agent development |
+| **kanban-approval** | Telegram-based Kanban approval workflow | Review and approve cards via inline buttons |
 
 ## Quick Commands
 
@@ -47,6 +48,13 @@ cd agent-controller
 ```bash
 cd agent-skeleton
 ./scripts/bootstrap-agent.sh my-new-agent
+```
+
+### Approve Kanban Cards
+```bash
+cd kanban-approval
+./scripts/poll-for-approval.sh
+# Or automated via heartbeat/cron
 ```
 
 ## Usage
